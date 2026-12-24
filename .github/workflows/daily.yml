@@ -1,0 +1,53 @@
+# 깃허브 서버에서 자동 실행 (노트북이 꺼져 있어도 동작)
+# 시간은 UTC 기준 = 한국시간 −9시간. 깃허브 사정으로 몇 분~수십 분 늦게 시작될 수 있어요.
+name: 라이브스코어 추천
+
+on:
+  schedule:
+    - cron: "0 23 * * *"   # 08:00 KST 아침 추천
+    - cron: "0 10 * * *"   # 19:00 KST 저녁 추천
+    - cron: "0 17 * * *"   # 02:00 KST 결과 갱신
+    - cron: "0 5 * * *"    # 14:00 KST 결과 갱신
+    - cron: "0 11 * * *"   # 20:00 KST 결과 갱신
+  workflow_dispatch: {}    # 깃허브 화면 [Run workflow]로 직접 실행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: livescore
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Seoul
+      CAFE24_HOST: ${{ secrets.CAFE24_HOST }}
+      CAFE24_USER: ${{ secrets.CAFE24_USER }}
+      CAFE24_PASS: ${{ secrets.CAFE24_PASS }}
+      VIEW_PASS: ${{ secrets.VIEW_PASS }}
+      DB_NAME: ${{ secrets.DB_NAME }}
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASS: ${{ secrets.DB_PASS }}
+      API_TOKEN: ${{ secrets.API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - name: 분석·추천·업로드
+        run: |
+          set -o pipefail
+          for s in build nba draw mid combo backtest betman publish; do
+            echo "::group::$s"; node $s.mjs; echo "::endgroup::"
+          done 2>&1 | tee data/daily.log
+      - name: 기록 저장
+        if: always()
+        run: |
+          git config user.name "livescore-bot"
+          git config user.email "livescore-bot@users.noreply.github.com"
+          git add -A data *.html
+          git diff --cached --quiet || git commit -m "자동 실행 $(date +'%Y-%m-%d %H:%M')"
+          git pull --rebase && git push
