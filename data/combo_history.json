@@ -504,5 +504,49 @@
    }
   ],
   "win": false
+ },
+ {
+  "slate": "2026-12-25",
+  "ses": "pm",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 저녁",
+  "odd": 2.69,
+  "prob": 0.3653981142233321,
+  "ev": -0.01584993034127713,
+  "legs": [
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "보스턴 셀틱스|마이애미 히트|",
+    "home": "보스턴 셀틱스",
+    "away": "마이애미 히트",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-26 (토) 04:30",
+    "pick": "보스턴 셀틱스 승",
+    "odd": 1.434782608695652,
+    "model": 0.7322724868499595,
+    "market": 0.6697688381867308,
+    "bodd": 1.29,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/mid_picks_history.json",
+    "key": "LA 레이커스|필라델피아 76ers|",
+    "home": "LA 레이커스",
+    "away": "필라델피아 76ers",
+    "tag": "💰",
+    "league": "NBA",
+    "when": "12-26 (토) 07:00",
+    "pick": "필라델피아 76ers 승",
+    "odd": 1.8771929824561404,
+    "model": 0.5314884774550956,
+    "market": 0.5109861135524696,
+    "bodd": 1.68,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
  }
 ]
