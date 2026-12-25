@@ -1,0 +1,4 @@
+✔︎ Opened a new tab and set it active: tabs[0], page → 프로토 승부식 < 게임구매 | BETMAN (https://www.betman.co.kr/main/mainPage/gamebuy/gameSlip.do?gmId=G101)
+@@SEL@@ 
+
+[ok | 9229ms]

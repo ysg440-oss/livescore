@@ -216,11 +216,15 @@ h1{font-size:19px;margin:6px 2px 10px}
                 $color = ['low' => '#16a34a', 'mid' => '#ea580c'][$c['kind']] ?? '#db2777';
                 $res = $c['win'] === null ? '<span class="res p">대기</span>' : '<span class="res ' . ($c['win'] ? 'w">✓ 적중' : 'l">✗ 실패') . '</span>';
                 echo '<div class="pk cb" style="--c:' . $color . '"><div class="top"><span class="tag">' . $e($c['label']) . ' 조합</span>' . (!empty($c['test']) ? '<span class="tag" style="background:#6b7280">🧪 테스트</span>' : '') . '<span class="meta">' . count($c['legs']) . '경기</span>' . $res . '</div>';
-                echo '<div class="cbh"><div><small>전체 배당</small><b>' . number_format($c['odd'], 2) . '배</b></div><div><small>모두 맞을 확률</small><b>' . round($c['prob'] * 100, 1) . '%</b></div></div>';
+                // 베트맨 예상 배당: 베트맨에서 읽어 온 실제 배당이 있으면 그것, 없으면 해외 배당 × (해외 수수료 ÷ 베트맨 수수료) — 축구 0.925, NBA 0.93
+                $bo = 1; $real = 0;
+                foreach ($c['legs'] as $l) { if (!empty($l['bodd'])) { $bo *= $l['bodd']; $real++; } else $bo *= $l['odd'] * (str_contains($l['tag'], '🏀') ? 0.93 : 0.925); }
+                $bnote = $real === count($c['legs']) ? '실제 베트맨 배당' : ($real ? '일부 실제 · 나머지 추정' : '추정 · 해외 배당에서 수수료 차이만큼 깎음');
+                echo '<div class="cbh"><div><small>전체 배당</small><b>' . number_format($c['odd'], 2) . '배</b></div><div><small>🎰 베트맨 예상</small><b style="color:#b91c1c">' . number_format($bo, 2) . '배</b></div><div><small>모두 맞을 확률</small><b>' . round($c['prob'] * 100, 1) . '%</b></div></div><div class="mut" style="font-size:11px;margin:-2px 0 6px;text-align:right">🎰 ' . $bnote . '</div>';
                 foreach ($c['legs'] as $l) {
                     $st = $l['win'] === null ? '<span class="mut">대기</span>' : ($l['win'] ? '<span class="res w">✓</span>' : '<span class="res l">✗</span>');
                     $src = str_contains($l['tag'], '🏀') ? 'nba' : 'soccer';
-                    echo '<div class="leg"><span class="lt">' . $e($l['tag']) . '</span><div class="lm"><b>' . $e($short(str_replace(' 승', '', $l['pick']), $src)) . ($l['pick'] === '무승부' ? '' : ' 승') . '</b> <span class="mut">' . $e($short($l['home'], $src) . ' vs ' . $short($l['away'], $src)) . '</span><br><span class="mut">' . $e($l['when']) . ($l['score'] ? ' · ' . $e($l['score']) : '') . '</span></div><span class="lo">' . number_format($l['odd'], 2) . '</span>' . $st . '</div>';
+                    echo '<div class="leg"><span class="lt">' . $e($l['tag']) . '</span><div class="lm"><b>' . $e($short(str_replace(' 승', '', $l['pick']), $src)) . ($l['pick'] === '무승부' ? '' : ' 승') . '</b> <span class="mut">' . $e($short($l['home'], $src) . ' vs ' . $short($l['away'], $src)) . '</span><br><span class="mut">' . $e($l['when']) . ($l['score'] ? ' · ' . $e($l['score']) : '') . '</span></div><span class="lo">' . number_format($l['odd'], 2) . (!empty($l['bodd']) ? '<br><small style="color:#b91c1c;font-weight:600">🎰' . number_format($l['bodd'], 2) . '</small>' : '') . '</span>' . $st . '</div>';
                 }
                 echo '</div>';
     };

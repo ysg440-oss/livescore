@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 
 const pois = (k, l) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
 const Phi = x => { const t = 1 / (1 + .2316419 * Math.abs(x)), d = .3989423 * Math.exp(-x * x / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
-const ALIAS = [["76s", "76ers"], ["로케츠", "로키츠"], ["너게츠", "너기츠"]]; // 베트맨 표기 차이
+const ALIAS = [["76s", "76ers"], ["로케츠", "로키츠"], ["너게츠", "너기츠"], ["브라이턴&호브 앨비언", "브라이튼"], ["포리스트", "포레스트"], ["웨스트브로미치 앨비언", "웨스트브롬"], ["왓포드", "왓퍼드"], ["퀸즈파크 레인저스", "QPR"], ["브리스틀", "브리스톨"], ["맥아서", "맥아더"]]; // 베트맨 표기 차이
 const norm = s => ALIAS.reduce((t, [a, b]) => t.replace(a, b), String(s)).replace(/FC|F\.|\.|\s/g, "");
 const same = (a, b) => { const x = norm(a), y = norm(b); return !!x && !!y && (x === y || x.includes(y) || y.includes(x)); };
 const num = x => x === "" || x == null ? null : +x;
@@ -53,6 +53,15 @@ function probsNba(m, r) {
 }
 const rough = r => r.type.includes("언더") || r.type.includes("승5패") || /SUM|홀|짝/.test(r.type);
 
+// 조합용: 그 경기·그 선택의 실제 베트맨 승무패/승패 배당 (없으면 null)
+export function betmanPick(home, away, pick) {
+  if (!B) return null;
+  const r = B.rows.find(r => (r.type === "승무패" || r.type === "승패") && same(r.home, home) && same(r.away, away));
+  if (!r) return null;
+  const p = String(pick).replace(/ 승$/, ""), n = p === "무승부" ? "무" : same(p, home) ? "승" : same(p, away) ? "패" : null;
+  const i = r.names.indexOf(n);
+  return i >= 0 ? r.o[i] : null;
+}
 export function betmanSoccer(m) {
   if (!B || !m.lh) return null;
   const rows = B.rows.filter(r => r.sport === "축구" && same(r.home, m.home) && same(r.away, m.away));
