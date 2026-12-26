@@ -571,8 +571,8 @@
     "model": 0.5395398048744614,
     "market": 0.6147075860018556,
     "bodd": 1.47,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "2:2"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -591,7 +591,7 @@
     "score": null
    }
   ],
-  "win": null
+  "win": false
  },
  {
   "slate": "2026-12-26",
@@ -615,8 +615,8 @@
     "model": 0.5395398048744614,
     "market": 0.6147075860018556,
     "bodd": 1.47,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "2:2"
    },
    {
     "file": "data/soccer_picks_history.json",
@@ -631,8 +631,8 @@
     "model": 0.536451902062836,
     "market": 0.5490932332028442,
     "bodd": 1.64,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "1:1"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -667,6 +667,6 @@
     "score": null
    }
   ],
-  "win": null
+  "win": false
  }
 ]

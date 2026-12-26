@@ -44,8 +44,8 @@
   "mkt": 0.2591666192939572,
   "odd": 3.62,
   "pred": "1-1",
-  "hg": null,
-  "ag": null,
-  "win": null
+  "hg": 0,
+  "ag": 4,
+  "win": false
  }
 ]
