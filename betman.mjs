@@ -2,6 +2,7 @@
 // 1) build.mjs·nba.mjs: 다음 경기 카드에 베트맨 칸 붙이기 (betmanSoccer / betmanNba)
 // 2) node betman.mjs → betman.html : 🎰 베트맨 메뉴 (회차 전체 경기, 종목·게임유형별)
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
+import { totoHtml } from "./toto.mjs";
 
 const pois = (k, l) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
 const Phi = x => { const t = 1 / (1 + .2316419 * Math.abs(x)), d = .3989423 * Math.exp(-x * x / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
@@ -106,6 +107,7 @@ function page() {
   const CATS = [["wl", "승무패·승패"], ["w5", "승5패"], ["hc", "핸디캡"], ["ou", "언더오버"], ["sum", "SUM 홀짝"]];
   const all = games.flatMap(g => g.rows.map(r => ({ g, r }))).sort((a, b) => +a.r.no - +b.r.no);
   const line = ({ g, r }) => `<div class="ln" data-c="${cat(r)}"><div class="lh"><span class="no">${r.no}</span> <b>${g.home}</b> <i>vs</i> <b>${g.away}</b><span class="lt">${g.sport === "축구" ? "⚽" : "🏀"} ${g.league} · ${g.date.slice(5).replace("-", "/")} ${g.time} · ${tname(r)}${g.m && rough(r) ? ' <span class="rough">검증 전</span>' : ""}</span></div><div class="cs">${r.o.map((o, k) => cell(r.names[k], o, r.p?.[k], g, r)).join("")}</div></div>`;
+  const TOTO = totoHtml();
   const byNo = `<div class="tabs ct">${[["", "전체 " + all.length], ...CATS.map(([k, n]) => [k, n + " " + all.filter(x => cat(x.r) === k).length])].filter(([k, n]) => !k || !n.endsWith(" 0")).map(([k, n], i) => `<button class="${i ? "" : "on"}" data-c="${k}">${n}</button>`).join("")}</div><div id="N">${all.map(line).join("")}</div>`;
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🎰 베트맨</title>
 <style>body{margin:0;background:#f3f4f6;font:14px -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#111827}.w0{max-width:760px;margin:auto;padding:14px}h1{font-size:20px;margin:6px 0 8px}
@@ -113,17 +115,17 @@ function page() {
 .tabs{display:flex;gap:6px;margin:12px 0 4px}.tabs button{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px}.tabs button.on{background:#111827;color:#fff;border-color:#111827}
 .g{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0001}.hd{display:flex;justify-content:space-between;font-size:12px;color:#6b7280}.vs{font-weight:800;font-size:17px;margin:6px 0 2px}.bn{font-weight:400}.vs i{font-style:normal;color:#9ca3af;font-weight:400;font-size:13px;margin:0 4px}
 .md{font-size:12px;color:#2563eb;margin-bottom:4px}.md.no{color:#9ca3af}.bt{border-top:1px solid #f1f5f9;padding:8px 0 2px}.bn{font-size:12.5px;color:#374151;margin-bottom:5px}.no{display:inline-block;min-width:22px;text-align:center;background:#b91c1c;color:#fff;border-radius:6px;font-weight:800;font-size:11.5px;padding:1px 4px;margin-right:2px}
-.cs{display:flex;gap:6px}.c{flex:1;border:1px solid #e5e7eb;border-radius:10px;padding:6px 3px;text-align:center;display:flex;flex-direction:column;gap:1px}.c b{font-size:12px}.c .od{font-size:16px;font-weight:800}.c small{font-size:10.5px;color:#6b7280}.c em{font-style:normal}
+.cs{display:flex;gap:6px}.gh{font-size:12.5px;color:#6b7280}.nm{font-weight:800}.c{flex:1;border:1px solid #e5e7eb;border-radius:10px;padding:6px 3px;text-align:center;display:flex;flex-direction:column;gap:1px}.c b{font-size:12px}.c .od{font-size:16px;font-weight:800}.c small{font-size:10.5px;color:#6b7280}.c em{font-style:normal}
 .tabs{flex-wrap:wrap}.vw button{flex:1}.ln{background:#fff;border-radius:12px;padding:10px;margin:8px 0;box-shadow:0 1px 3px #0001}.lh{font-size:14px;margin-bottom:6px;line-height:1.4}.lh i{font-style:normal;color:#9ca3af;font-size:12px}.lt{display:block;font-size:11.5px;color:#6b7280}.c[data-j]{cursor:pointer}.c.sel{outline:3px solid #2563eb;outline-offset:-1px;background:#eff6ff!important}#slip{position:fixed;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:45;background:#111827;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px #0005}.si{font-size:13px;margin-bottom:8px}.si select{border-radius:6px;padding:2px}.sbt{display:flex;gap:6px}.sbt button{flex:1;border:0;border-radius:10px;padding:10px 4px;font-weight:700;background:#10b981;color:#fff}.sbt button:nth-child(2){background:#2563eb}.sbt button:nth-child(2):disabled{opacity:.4}.sbt button:last-child{flex:none;width:42px;background:#374151}.c.hot{border-color:#10b981;background:#ecfdf5}.pos{color:#059669;font-weight:700}.neg{color:#dc2626}.rough{background:#e5e7eb;color:#6b7280;border-radius:6px;padding:0 5px;font-size:10.5px}</style></head><body><div class="w0">
 <h1>🎰 베트맨 프로토 승부식 ${B.round}회차</h1><a href="?p=my" style="display:block;text-align:center;margin:0 0 10px;padding:11px;border-radius:12px;background:#111827;color:#fff;font-weight:700;text-decoration:none">📝 내 추천 보기</a>
 <div class="note">베트맨 화면에서 <b>한 번 읽어 온</b> 배당이에요 (자동 갱신 아님). 빨간 숫자는 베트맨 경기 번호예요.<br>
 • <b>칸을 누르면 선택</b> → 아래 바에서 단일 또는 조합으로 <b>내 추천</b>에 저장해요.<br>• 칸마다 베트맨 배당 · 우리 모델 확률 · EV(확률×배당−1). EV +5% 넘으면 초록색.<br>
 • 과거 검증에서 핸디캡·언더오버는 베트맨 기준 손해였어요. 승5패·홀짝은 검증 전이에요. 참고용으로 보세요.</div>
-<div class="tabs vw"><button class="on" data-v="G">🏟 경기별</button><button data-v="N">🔢 번호순·유형별</button></div>
-<div id="VN" style="display:none">${byNo}</div><div id="VG"><div class="tabs sp"><button class="on" data-f="">전체 ${games.length}</button><button data-f="축구">⚽ 축구 ${cnt("축구")}</button><button data-f="농구">🏀 농구 ${cnt("농구")}</button></div>
+<div class="tabs vw"><button class="on" data-v="G">🏟 경기별</button><button data-v="N">🔢 번호순·유형별</button>${TOTO ? '<button data-v="T">🎫 토토 승무패·승5패</button>' : ""}</div>
+<div id="VN" style="display:none">${byNo}</div><div id="VT" style="display:none">${TOTO}</div><div id="VG"><div class="tabs sp"><button class="on" data-f="">전체 ${games.length}</button><button data-f="축구">⚽ 축구 ${cnt("축구")}</button><button data-f="농구">🏀 농구 ${cnt("농구")}</button></div>
 <div id="L">${games.map(card).join("")}</div></div><div style="height:20px"></div></div>
 <div id="slip" style="display:none"><div class="si">선택 <b id="sn">0</b>개 · 배당곱 <b id="so">1.00</b> · <select id="stk"><option value="5000">5천원</option><option value="10000" selected>1만원</option><option value="50000">5만원</option><option value="100000">10만원</option></select></div><div class="sbt"><button onclick="save('single')">📝 단일로 저장</button><button id="bc" onclick="save('combo')">🎯 조합으로 저장</button><button onclick="SEL.clear();upd()">✕</button></div></div><script>const on=(sel,b)=>document.querySelectorAll(sel+" button").forEach(x=>x.classList.toggle("on",x===b));
-document.querySelectorAll(".vw button").forEach(b=>b.onclick=()=>{on(".vw",b);VN.style.display=b.dataset.v==="N"?"":"none";VG.style.display=b.dataset.v==="G"?"":"none"});
+document.querySelectorAll(".vw button").forEach(b=>b.onclick=()=>{on(".vw",b);VN.style.display=b.dataset.v==="N"?"":"none";VG.style.display=b.dataset.v==="G"?"":"none";if(window.VT)VT.style.display=b.dataset.v==="T"?"":"none"});
 document.querySelectorAll(".ct button").forEach(b=>b.onclick=()=>{on(".ct",b);document.querySelectorAll(".ln").forEach(l=>l.style.display=!b.dataset.c||l.dataset.c===b.dataset.c?"":"none")});
 document.querySelectorAll(".sp button").forEach(b=>b.onclick=()=>{on(".sp",b);document.querySelectorAll(".g").forEach(g=>g.style.display=!b.dataset.f||g.dataset.s===b.dataset.f?"":"none")});
 const SEL=new Map(),bar=document.getElementById("slip");

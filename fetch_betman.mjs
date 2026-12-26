@@ -1,15 +1,19 @@
 // 베트맨 프로토 승부식 최신 회차 배당 읽기 (노트북의 Aside 브라우저 · 읽기 전용 · 로그인/구매 안 함)
 // 사용자 요청(12/25): 매일 오후 5시에 베트맨 배당 불러오기 → 작업 스케줄러 "livescore 베트맨 17시"
+// 토토(축구 승무패·농구 승5패) 투표율도 함께 읽음 → data/toto_G011.txt, data/toto_G027.txt
 // 흐름: Aside REPL로 게임 목록 화면 글자 읽기(에이전트 크레딧 안 씀) → data/betman_<회차>.csv → 사이트 갱신 → GitHub에 올림(19:00 자동 실행에 반영)
 import { execFileSync, spawnSync } from "node:child_process";
 import { writeFileSync, appendFileSync } from "node:fs";
 import { parseBetman } from "./betman_parse.mjs";
+import { parseToto } from "./toto.mjs";
 
 const log = s => { console.log(s); appendFileSync("data/betman_fetch.log", `[${new Date().toLocaleString("ko-KR")}] ${s}\n`); };
 const URL0 = "https://www.betman.co.kr/main/mainPage/gamebuy/gameSlip.do?gmId=G101";
+const YY = String(new Date().getFullYear()).slice(2);
 const code = (url, withRows) => `await openOrAttachTab('${url}'); await sleep(8000);
 const sn = await snapshot(page, { interactive: true });
 console.log('@@SEL@@ ' + ((sn.tree.match(/프로토 승부식 \\d+회차/) || [''])[0]));
+console.log('@@TOTO@@ ' + ((sn.tree.match(/축구 승무패 \\d+회차/) || [''])[0]) + ' / ' + ((sn.tree.match(/농구 승5패 \\d+회차/) || [''])[0]));
 ${withRows ? `const rs = page.getByRole('row'); const n = await rs.count(); const a = [];
 for (let i = 0; i < n; i++) a.push((await rs.nth(i).textContent() || '').replace(/\\s+/g, ' ').trim());
 console.log('@@ROWS@@'); console.log(a.join('\\n'));` : ""}`;
@@ -18,11 +22,22 @@ const repl = js => { const r = spawnSync("aside", ["repl", "--agent", "claude-co
 let round, out;
 try {
   // 1) 지금 판매 중인 회차 번호
-  const o1 = repl(code(URL0, false));
+  const o1 = repl(code("https://www.betman.co.kr/main/mainPage/gamebuy/gameSlip.do?frameType=typeA&gmId=G011", false)); // 이 화면 위쪽에 판매 중 회차(승부식·승무패·승5패) 링크가 다 있음
   round = (o1.match(/@@SEL@@ 프로토 승부식 (\d+)회차/) || [])[1];
   if (!round) { writeFileSync("data/betman_fetch_last.txt", o1); throw new Error("회차 번호를 못 찾음"); }
+  // 토토(축구 승무패 G011 · 농구 승5패 G027): 실패해도 승부식은 계속
+  for (const [g, re] of [["G011", /축구 승무패 (\d+)회차/], ["G027", /농구 승5패 (\d+)회차/]]) {
+    const tr = (o1.match(re) || [])[1];
+    if (!tr) { log(`${g} 토토 회차 없음`); continue; }
+    try {
+      const ot = repl(code(`https://www.betman.co.kr/main/mainPage/gamebuy/gameSlip.do?frameType=typeA&gmId=${g}&gmTs=${YY}${String(tr).padStart(4, "0")}`, true));
+      const body = ot.split("@@ROWS@@")[1] || "";
+      const n = parseToto("ROUND " + tr + "\n" + body).games.length;
+      if (n >= 5) { writeFileSync(`data/toto_${g}.txt`, "ROUND " + tr + "\n" + body.trim() + "\n"); log(`${g} 토토 ${tr}회차 ${n}경기 저장`); } else log(`${g} 토토 ${tr}회차 읽기 실패`);
+    } catch (e) { log(`${g} 토토 실패: ` + String(e.message || e).slice(0, 200)); }
+  }
   // 2) 그 회차 게임 목록
-  out = repl(code(`${URL0}&gmTs=26${String(round).padStart(4, "0")}`, true));
+  out = repl(code(`${URL0}&gmTs=${YY}${String(round).padStart(4, "0")}`, true));
 } catch (e) { log("Aside 읽기 실패: " + String(e.message || e).slice(0, 300)); process.exit(1); }
 
 const raw = out.split("@@ROWS@@")[1] || "";
