@@ -52,6 +52,16 @@ function probsNba(m, r) {
     return n.startsWith("승") ? q : n.startsWith("패") ? 1 - q : null;
   });
 }
+
+// 우리 추천(⭐ 일반·🔥 역배·💰·🤝 무승부, 결과 전)과 같은 경기·같은 선택만 초록색
+const PICKS = [["soccer_picks", 0], ["nba_picks", 0], ["mid_picks", "💰"], ["draw_picks", "🤝"]].flatMap(([f, t]) => {
+  try { return JSON.parse(readFileSync(`data/${f}_history.json`, "utf8")).filter(h => h.win === null).map(h => ({ home: h.home, away: h.away, side: t === "🤝" ? "무" : h.side, tag: t || (h.kind === "upset" ? "🔥" : "⭐") })); } catch { return []; }
+});
+export function pickTag(home, away, type, name) {
+  if (type !== "승무패" && type !== "승패") return null;
+  const h = PICKS.find(p => same(p.home, home) && same(p.away, away) && (p.side === "무" ? name === "무" : name === (same(p.side, home) ? "승" : same(p.side, away) ? "패" : "")));
+  return h ? h.tag : null;
+}
 const rough = r => r.type.includes("언더") || r.type.includes("승5패") || /SUM|홀|짝/.test(r.type);
 
 // 조합용: 그 경기·그 선택의 실제 베트맨 승무패/승패 배당 (없으면 null)
@@ -66,15 +76,15 @@ export function betmanPick(home, away, pick) {
 export function betmanSoccer(m) {
   if (!B || !m.lh) return null;
   const rows = B.rows.filter(r => r.sport === "축구" && same(r.home, m.home) && same(r.away, m.away));
-  return rows.length ? { round: B.round, bets: rows.map(r => ({ t: label(r), names: r.names, o: r.o, p: probsSoccer(m, r) })) } : null;
+  return rows.length ? { round: B.round, bets: rows.map(r => ({ t: label(r), names: r.names, o: r.o, p: probsSoccer(m, r), pk: r.names.map(n => pickTag(m.home, m.away, r.type, n)) })) } : null;
 }
 export function betmanNba(m) {
   if (!B || m.pH == null) return null;
   const rows = B.rows.filter(r => r.league === "NBA" && same(r.home, m.home) && same(r.away, m.away));
-  return rows.length ? { round: B.round, bets: rows.map(r => ({ t: label(r), names: r.names, o: r.o, p: probsNba(m, r), rough: r.league === "NBA" && rough(r) })) } : null;
+  return rows.length ? { round: B.round, bets: rows.map(r => ({ t: label(r), names: r.names, o: r.o, p: probsNba(m, r), pk: r.names.map(n => pickTag(m.home, m.away, r.type, n)), rough: r.league === "NBA" && rough(r) })) } : null;
 }
 // 카드용 HTML 함수 (페이지 스크립트에 문자열로 넣음)
-export const BM_JS = `function bmHtml(b){if(!b)return"";const sg=x=>(x>0?"+":"")+Math.round(x*100)+"%";return '<div style="margin-top:8px;border-top:1px dashed #e5e7eb;padding-top:8px"><div style="font-size:12px;font-weight:700;color:#b91c1c;margin-bottom:4px">🎰 베트맨 '+b.round+'회차 배당 <span style="font-weight:400;color:#9ca3af">(한 번 읽어 온 값 · EV=모델확률×배당−1)</span></div>'+b.bets.map(x=>'<div style="font-size:12px;color:#374151;margin:6px 0 3px">'+x.t+(x.rough?' <span style="background:#e5e7eb;color:#6b7280;border-radius:5px;padding:0 4px;font-size:10.5px">검증 전</span>':'')+'</div><div style="display:flex;gap:5px">'+x.o.map((o,k)=>{const p=x.p&&x.p[k],e=p!=null?p*o-1:null;return '<div style="flex:1;text-align:center;border:1px solid '+(e>0.05?'#10b981;background:#ecfdf5':'#e5e7eb')+';border-radius:9px;padding:4px 2px"><div style="font-size:11.5px;font-weight:700">'+x.names[k]+'</div><div style="font-size:15px;font-weight:800">'+o.toFixed(2)+'</div>'+(p!=null?'<div style="font-size:10.5px;color:#6b7280">'+Math.round(p*100)+'% · <span style="color:'+(e>0?'#059669':'#dc2626')+'">EV '+sg(e)+'</span></div>':'')+'</div>'}).join("")+'</div>').join("")+'</div>'}`;
+export const BM_JS = `function bmHtml(b){if(!b)return"";const sg=x=>(x>0?"+":"")+Math.round(x*100)+"%";return '<div style="margin-top:8px;border-top:1px dashed #e5e7eb;padding-top:8px"><div style="font-size:12px;font-weight:700;color:#b91c1c;margin-bottom:4px">🎰 베트맨 '+b.round+'회차 배당 <span style="font-weight:400;color:#9ca3af">(초록 = 우리 추천과 같은 선택 · EV=모델확률×배당−1)</span></div>'+b.bets.map(x=>'<div style="font-size:12px;color:#374151;margin:6px 0 3px">'+x.t+(x.rough?' <span style="background:#e5e7eb;color:#6b7280;border-radius:5px;padding:0 4px;font-size:10.5px">검증 전</span>':'')+'</div><div style="display:flex;gap:5px">'+x.o.map((o,k)=>{const p=x.p&&x.p[k],e=p!=null?p*o-1:null,pk=x.pk&&x.pk[k];return '<div style="flex:1;text-align:center;border:1px solid '+(pk?'#10b981;background:#ecfdf5':'#e5e7eb')+';border-radius:9px;padding:4px 2px"><div style="font-size:11.5px;font-weight:700">'+x.names[k]+'</div><div style="font-size:15px;font-weight:800">'+o.toFixed(2)+'</div>'+(p!=null?'<div style="font-size:10.5px;color:#6b7280">'+Math.round(p*100)+'% · <span style="color:'+(e>0?'#059669':'#dc2626')+'">EV '+sg(e)+'</span></div>':'')+'</div>'}).join("")+'</div>').join("")+'</div>'}`;
 
 // ---------- 🎰 베트맨 메뉴 페이지 ----------
 function page() {
@@ -98,7 +108,8 @@ function page() {
   const esc = x => String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const cell = (n, o, p, g, r) => { const e = p != null ? p * o - 1 : null;
     const j = g ? esc(JSON.stringify({ round: B.round, no: r.no, sport: g.sport, league: g.league, date: g.date, time: g.time, home: g.home, away: g.away, type: r.type, line: r.line, pick: n, odd: o })) : "";
-    return `<div class="c${e != null && e > 0.05 ? " hot" : ""}" data-j="${j}"><b>${n}</b><span class="od">${o.toFixed(2)}</span>${p != null ? `<small>${Math.round(p * 100)}% · <em class="${e > 0 ? "pos" : "neg"}">EV ${sg(e)}</em></small>` : ""}</div>`; };
+    const pk = g ? pickTag(g.home, g.away, r.type, n) : null;
+    return `<div class="c${pk ? " hot" : ""}" data-j="${j}"><b>${pk ? pk + " " : ""}${n}</b><span class="od">${o.toFixed(2)}</span>${p != null ? `<small>${Math.round(p * 100)}% · <em class="${e > 0 ? "pos" : "neg"}">EV ${sg(e)}</em></small>` : ""}</div>`; };
   const card = g => `<div class="g" data-s="${g.sport}"><div class="hd"><span>${g.sport === "축구" ? "⚽" : "🏀"} ${g.league}</span><span>${g.date.slice(5).replace("-", "/")} ${g.time}</span></div>
 <div class="vs">${g.home} <i>vs</i> ${g.away}</div><div class="md${g.m ? "" : " no"}">${g.m ? g.info : "우리 모델 없음 · 배당만 표시"}</div>`
     + g.rows.map(r => `<div class="bt"><div class="bn">${r.no}번 · ${tname(r)}${g.m && rough(r) ? ' <span class="rough">검증 전</span>' : ""}</div><div class="cs">${r.o.map((o, k) => cell(r.names[k], o, r.p?.[k], g, r)).join("")}</div></div>`).join("") + "</div>";
@@ -119,7 +130,7 @@ function page() {
 .tabs{flex-wrap:wrap}.vw button{flex:1}.ln{background:#fff;border-radius:12px;padding:10px;margin:8px 0;box-shadow:0 1px 3px #0001}.lh{font-size:14px;margin-bottom:6px;line-height:1.4}.lh i{font-style:normal;color:#9ca3af;font-size:12px}.lt{display:block;font-size:11.5px;color:#6b7280}.c[data-j]{cursor:pointer}.c.sel{outline:3px solid #2563eb;outline-offset:-1px;background:#eff6ff!important}#slip{position:fixed;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:45;background:#111827;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px #0005}.si{font-size:13px;margin-bottom:8px}.si select{border-radius:6px;padding:2px}.sbt{display:flex;gap:6px}.sbt button{flex:1;border:0;border-radius:10px;padding:10px 4px;font-weight:700;background:#10b981;color:#fff}.sbt button:nth-child(2){background:#2563eb}.sbt button:nth-child(2):disabled{opacity:.4}.sbt button:last-child{flex:none;width:42px;background:#374151}.c.hot{border-color:#10b981;background:#ecfdf5}.pos{color:#059669;font-weight:700}.neg{color:#dc2626}.rough{background:#e5e7eb;color:#6b7280;border-radius:6px;padding:0 5px;font-size:10.5px}</style></head><body><div class="w0">
 <h1>🎰 베트맨 프로토 승부식 ${B.round}회차</h1><a href="?p=my" style="display:block;text-align:center;margin:0 0 10px;padding:11px;border-radius:12px;background:#111827;color:#fff;font-weight:700;text-decoration:none">📝 내 추천 보기</a>
 <div class="note">베트맨 화면에서 <b>한 번 읽어 온</b> 배당이에요 (자동 갱신 아님). 빨간 숫자는 베트맨 경기 번호예요.<br>
-• <b>칸을 누르면 선택</b> → 아래 바에서 단일 또는 조합으로 <b>내 추천</b>에 저장해요.<br>• 칸마다 베트맨 배당 · 우리 모델 확률 · EV(확률×배당−1). EV +5% 넘으면 초록색.<br>
+• <b>칸을 누르면 선택</b> → 아래 바에서 단일 또는 조합으로 <b>내 추천</b>에 저장해요.<br>• 칸마다 베트맨 배당 · 우리 모델 확률 · EV(확률×배당−1). 초록색 = 우리 추천(⭐·🔥·💰·🤝)과 같은 선택.<br>
 • 과거 검증에서 핸디캡·언더오버는 베트맨 기준 손해였어요. 승5패·홀짝은 검증 전이에요. 참고용으로 보세요.</div>
 <div class="tabs vw"><button class="on" data-v="G">🏟 경기별</button><button data-v="N">🔢 번호순·유형별</button>${TOTO ? '<button data-v="T">🎫 토토 승무패·승5패</button>' : ""}</div>
 <div id="VN" style="display:none">${byNo}</div><div id="VT" style="display:none">${TOTO}</div><div id="VG"><div class="tabs sp"><button class="on" data-f="">전체 ${games.length}</button><button data-f="축구">⚽ 축구 ${cnt("축구")}</button><button data-f="농구">🏀 농구 ${cnt("농구")}</button></div>
