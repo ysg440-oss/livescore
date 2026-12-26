@@ -647,8 +647,8 @@
     "model": 0.6262300933979885,
     "market": 0.6443612540945252,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "107:111"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -668,5 +668,109 @@
    }
   ],
   "win": false
+ },
+ {
+  "slate": "2026-12-27",
+  "ses": "am",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 아침",
+  "odd": 2.76,
+  "prob": 0.2957566995499736,
+  "ev": -0.18241549673842705,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "애들레이드|센트럴코스트|pick",
+    "home": "애들레이드",
+    "away": "센트럴코스트",
+    "tag": "⚽",
+    "league": "A리그 (호주)",
+    "when": "12-27 (일) 18:00",
+    "pick": "애들레이드 승",
+    "odd": 1.77,
+    "model": 0.4283592270585079,
+    "market": 0.5343683930214167,
+    "bodd": 1.66,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "올랜도 매직|토론토 랩터스|",
+    "home": "올랜도 매직",
+    "away": "토론토 랩터스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-27 (일) 09:00",
+    "pick": "올랜도 매직 승",
+    "odd": 1.5617977528089888,
+    "model": 0.6133371380985686,
+    "market": 0.6154910096818811,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
+ },
+ {
+  "slate": "2026-12-27",
+  "ses": "am",
+  "kind": "high",
+  "label": "🚀 10배 이상 · 아침",
+  "odd": 11.16,
+  "prob": 0.11024133561927209,
+  "ev": 0.23056001841983287,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "멜버른 시티|오클랜드 FC|upset",
+    "home": "멜버른 시티",
+    "away": "오클랜드 FC",
+    "tag": "⚽🔥",
+    "league": "A리그 (호주)",
+    "when": "12-27 (일) 16:00",
+    "pick": "오클랜드 FC 승",
+    "odd": 3.45,
+    "model": 0.4010789754584028,
+    "market": 0.2746301981579682,
+    "bodd": 3.25,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "LA 클리퍼스|멤피스 그리즐리스|",
+    "home": "LA 클리퍼스",
+    "away": "멤피스 그리즐리스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-27 (일) 12:30",
+    "pick": "멤피스 그리즐리스 승",
+    "odd": 1.2688172043010753,
+    "model": 0.8300473589602676,
+    "market": 0.7568764808900793,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "시카고 불스|디트로이트 피스톤스|upset",
+    "home": "시카고 불스",
+    "away": "디트로이트 피스톤스",
+    "tag": "🏀🔥",
+    "league": "NBA",
+    "when": "12-27 (일) 10:00",
+    "pick": "시카고 불스 승",
+    "odd": 2.55,
+    "model": 0.446299834025112,
+    "market": 0.3761673023806393,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
  }
 ]
