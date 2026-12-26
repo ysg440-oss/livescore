@@ -548,5 +548,125 @@
    }
   ],
   "win": true
+ },
+ {
+  "slate": "2026-12-26",
+  "ses": "pm",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 저녁",
+  "odd": 2.51,
+  "prob": 0.36223970722037996,
+  "ev": -0.08952351759039656,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "울버햄튼|스완지|pick",
+    "home": "울버햄튼",
+    "away": "스완지",
+    "tag": "⚽",
+    "league": "챔피언십 (EPL 2부)",
+    "when": "12-27 (일) 00:00",
+    "pick": "울버햄튼 승",
+    "odd": 1.52,
+    "model": 0.5395398048744614,
+    "market": 0.6147075860018556,
+    "bodd": 1.47,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "유타 재즈|인디애나 페이서스|",
+    "home": "유타 재즈",
+    "away": "인디애나 페이서스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-27 (일) 07:00",
+    "pick": "인디애나 페이서스 승",
+    "odd": 1.65359477124183,
+    "model": 0.6746393257879874,
+    "market": 0.5806884664467906,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
+ },
+ {
+  "slate": "2026-12-26",
+  "ses": "pm",
+  "kind": "mid",
+  "label": "⚡ 5~10배 · 저녁",
+  "odd": 6.37,
+  "prob": 0.12490788128318608,
+  "ev": -0.20465627738651093,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "울버햄튼|스완지|pick",
+    "home": "울버햄튼",
+    "away": "스완지",
+    "tag": "⚽",
+    "league": "챔피언십 (EPL 2부)",
+    "when": "12-27 (일) 00:00",
+    "pick": "울버햄튼 승",
+    "odd": 1.52,
+    "model": 0.5395398048744614,
+    "market": 0.6147075860018556,
+    "bodd": 1.47,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "웨스트햄|노리치|pick",
+    "home": "웨스트햄",
+    "away": "노리치",
+    "tag": "⚽",
+    "league": "챔피언십 (EPL 2부)",
+    "when": "12-27 (일) 00:00",
+    "pick": "웨스트햄 승",
+    "odd": 1.7,
+    "model": 0.536451902062836,
+    "market": 0.5490932332028442,
+    "bodd": 1.64,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "애틀랜타 호크스|샬럿 호네츠|",
+    "home": "애틀랜타 호크스",
+    "away": "샬럿 호네츠",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-27 (일) 05:30",
+    "pick": "애틀랜타 호크스 승",
+    "odd": 1.4901960784313726,
+    "model": 0.6262300933979885,
+    "market": 0.6443612540945252,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "유타 재즈|인디애나 페이서스|",
+    "home": "유타 재즈",
+    "away": "인디애나 페이서스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-27 (일) 07:00",
+    "pick": "인디애나 페이서스 승",
+    "odd": 1.65359477124183,
+    "model": 0.6746393257879874,
+    "market": 0.5806884664467906,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
  }
 ]
