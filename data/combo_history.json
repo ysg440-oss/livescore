@@ -587,8 +587,8 @@
     "model": 0.6746393257879874,
     "market": 0.5806884664467906,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "114:118"
    }
   ],
   "win": false
@@ -663,8 +663,8 @@
     "model": 0.6746393257879874,
     "market": 0.5806884664467906,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "114:118"
    }
   ],
   "win": false
