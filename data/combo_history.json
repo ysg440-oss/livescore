@@ -691,8 +691,8 @@
     "model": 0.4283592270585079,
     "market": 0.5343683930214167,
     "bodd": 1.66,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "3:0"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -707,11 +707,11 @@
     "model": 0.6133371380985686,
     "market": 0.6154910096818811,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "94:84"
    }
   ],
-  "win": null
+  "win": true
  },
  {
   "slate": "2026-12-27",
@@ -735,8 +735,8 @@
     "model": 0.4010789754584028,
     "market": 0.2746301981579682,
     "bodd": 3.25,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "3:0"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -751,8 +751,8 @@
     "model": 0.8300473589602676,
     "market": 0.7568764808900793,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "100:122"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -766,6 +766,142 @@
     "odd": 2.55,
     "model": 0.446299834025112,
     "market": 0.3761673023806393,
+    "bodd": null,
+    "win": false,
+    "score": "106:115"
+   }
+  ],
+  "win": false
+ },
+ {
+  "slate": "2026-12-27",
+  "ses": "pm",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 저녁",
+  "odd": 2.52,
+  "prob": 0.30564255176569904,
+  "ev": -0.2299976582073644,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "크리스털 팰리스|아스널|pick",
+    "home": "크리스털 팰리스",
+    "away": "아스널",
+    "tag": "⚽",
+    "league": "프리미어리그",
+    "when": "12-28 (월) 04:00",
+    "pick": "아스널 승",
+    "odd": 1.41,
+    "model": 0.6110171429594751,
+    "market": 0.6635784525171445,
+    "bodd": 1.36,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "코번트리|첼시|pick",
+    "home": "코번트리",
+    "away": "첼시",
+    "tag": "⚽",
+    "league": "프리미어리그",
+    "when": "12-27 (일) 23:00",
+    "pick": "첼시 승",
+    "odd": 1.63,
+    "model": 0.48581801506690137,
+    "market": 0.5765194443876194,
+    "bodd": 1.55,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "휴스턴 로키츠|오클라호마시티 썬더|",
+    "home": "휴스턴 로키츠",
+    "away": "오클라호마시티 썬더",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-28 (월) 05:30",
+    "pick": "휴스턴 로키츠 승",
+    "odd": 1.0961538461538463,
+    "model": 0.9304142686033605,
+    "market": 0.8753825972890249,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
+ },
+ {
+  "slate": "2026-12-27",
+  "ses": "pm",
+  "kind": "high",
+  "label": "🚀 10배 이상 · 저녁",
+  "odd": 10.24,
+  "prob": 0.1247628857467985,
+  "ev": 0.27739296651241374,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "크리스털 팰리스|아스널|pick",
+    "home": "크리스털 팰리스",
+    "away": "아스널",
+    "tag": "⚽",
+    "league": "프리미어리그",
+    "when": "12-28 (월) 04:00",
+    "pick": "아스널 승",
+    "odd": 1.41,
+    "model": 0.6110171429594751,
+    "market": 0.6635784525171445,
+    "bodd": 1.36,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "휴스턴 로키츠|오클라호마시티 썬더|",
+    "home": "휴스턴 로키츠",
+    "away": "오클라호마시티 썬더",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-28 (월) 05:30",
+    "pick": "휴스턴 로키츠 승",
+    "odd": 1.0961538461538463,
+    "model": 0.9304142686033605,
+    "market": 0.8753825972890249,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "올랜도 매직|밀워키 벅스|",
+    "home": "올랜도 매직",
+    "away": "밀워키 벅스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-28 (월) 08:00",
+    "pick": "올랜도 매직 승",
+    "odd": 1.3355704697986577,
+    "model": 0.7298514067974775,
+    "market": 0.7191566231053658,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "뉴욕 닉스|브루클린 네츠|upset",
+    "home": "뉴욕 닉스",
+    "away": "브루클린 네츠",
+    "tag": "🏀🔥",
+    "league": "NBA",
+    "when": "12-28 (월) 08:00",
+    "pick": "브루클린 네츠 승",
+    "odd": 4.96,
+    "model": 0.4048382714581219,
+    "market": 0.19370188594633642,
     "bodd": null,
     "win": null,
     "score": null
