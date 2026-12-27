@@ -370,9 +370,9 @@
    0.94,
    1.95
   ],
-  "hg": null,
-  "ag": null,
-  "win": null
+  "hg": 1,
+  "ag": 1,
+  "win": false
  },
  {
   "kind": "pick",
