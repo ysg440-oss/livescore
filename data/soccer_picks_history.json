@@ -394,8 +394,8 @@
    1.48,
    1.95
   ],
-  "hg": null,
-  "ag": null,
-  "win": null
+  "hg": 1,
+  "ag": 3,
+  "win": true
  }
 ]
