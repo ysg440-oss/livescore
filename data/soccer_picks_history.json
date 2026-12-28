@@ -418,8 +418,8 @@
    1.39,
    0.9
   ],
-  "hg": null,
-  "ag": null,
-  "win": null
+  "hg": 1,
+  "ag": 1,
+  "win": false
  }
 ]
