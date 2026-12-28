@@ -388,9 +388,9 @@
   "market": 0.8753825972890249,
   "odd": 1.0961538461538463,
   "pred": "116-97",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 102,
+  "as": 119,
+  "win": false
  },
  {
   "slate": "2026-12-27",
@@ -406,9 +406,9 @@
   "market": 0.7191566231053658,
   "odd": 1.3355704697986577,
   "pred": "109-101",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 113,
+  "as": 92,
+  "win": true
  },
  {
   "slate": "2026-12-27",
@@ -424,9 +424,9 @@
   "market": 0.8035237106042531,
   "odd": 1.1956947162426614,
   "pred": "117-110",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 123,
+  "as": 104,
+  "win": true
  },
  {
   "kind": "upset",
@@ -443,9 +443,9 @@
   "market": 0.19370188594633642,
   "odd": 4.96,
   "pred": "107-104",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 115,
+  "as": 106,
+  "win": false
  },
  {
   "kind": "upset",
@@ -462,8 +462,8 @@
   "market": 0.2395448647569618,
   "odd": 4.01,
   "pred": "113-109",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 123,
+  "as": 129,
+  "win": true
  }
 ]

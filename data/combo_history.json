@@ -827,8 +827,8 @@
     "model": 0.9304142686033605,
     "market": 0.8753825972890249,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "102:119"
    }
   ],
   "win": false
@@ -871,8 +871,8 @@
     "model": 0.9304142686033605,
     "market": 0.8753825972890249,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "102:119"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -887,8 +887,8 @@
     "model": 0.7298514067974775,
     "market": 0.7191566231053658,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "113:92"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -903,8 +903,8 @@
     "model": 0.4048382714581219,
     "market": 0.19370188594633642,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "115:106"
    }
   ],
   "win": false
