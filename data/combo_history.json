@@ -996,5 +996,153 @@
    }
   ],
   "win": false
+ },
+ {
+  "slate": "2026-12-30",
+  "ses": "am",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 아침",
+  "odd": 2.66,
+  "prob": 0.3861784613572464,
+  "ev": 0.02839427792534277,
+  "legs": [
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "인디애나 페이서스|LA 클리퍼스|",
+    "home": "인디애나 페이서스",
+    "away": "LA 클리퍼스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-30 (수) 09:00",
+    "pick": "인디애나 페이서스 승",
+    "odd": 1.2680965147453083,
+    "model": 0.8326951048066621,
+    "market": 0.7574458483754513,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/mid_picks_history.json",
+    "key": "댈러스 매버릭스|마이애미 히트|",
+    "home": "댈러스 매버릭스",
+    "away": "마이애미 히트",
+    "tag": "💰",
+    "league": "NBA",
+    "when": "12-30 (수) 10:00",
+    "pick": "댈러스 매버릭스 승",
+    "odd": 2.1,
+    "model": 0.5141755632918751,
+    "market": 0.4572564612326044,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
+ },
+ {
+  "slate": "2026-12-30",
+  "ses": "am",
+  "kind": "mid",
+  "label": "⚡ 5~10배 · 아침",
+  "odd": 5.04,
+  "prob": 0.208470604437611,
+  "ev": 0.05083436648387463,
+  "legs": [
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "인디애나 페이서스|LA 클리퍼스|",
+    "home": "인디애나 페이서스",
+    "away": "LA 클리퍼스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-30 (수) 09:00",
+    "pick": "인디애나 페이서스 승",
+    "odd": 1.2680965147453083,
+    "model": 0.8326951048066621,
+    "market": 0.7574458483754513,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/mid_picks_history.json",
+    "key": "샬럿 호네츠|올랜도 매직|",
+    "home": "샬럿 호네츠",
+    "away": "올랜도 매직",
+    "tag": "💰",
+    "league": "NBA",
+    "when": "12-30 (수) 09:00",
+    "pick": "샬럿 호네츠 승",
+    "odd": 1.8928571428571428,
+    "model": 0.5730723710394168,
+    "market": 0.5065870367117512,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/mid_picks_history.json",
+    "key": "댈러스 매버릭스|마이애미 히트|",
+    "home": "댈러스 매버릭스",
+    "away": "마이애미 히트",
+    "tag": "💰",
+    "league": "NBA",
+    "when": "12-30 (수) 10:00",
+    "pick": "댈러스 매버릭스 승",
+    "odd": 2.1,
+    "model": 0.5141755632918751,
+    "market": 0.4572564612326044,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
+ },
+ {
+  "slate": "2026-12-30",
+  "ses": "am",
+  "kind": "high",
+  "label": "🚀 10배 이상 · 아침",
+  "odd": 14.94,
+  "prob": 0.1223974394021753,
+  "ev": 0.8283974292775751,
+  "legs": [
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "포틀랜드 트레일블레이저스|브루클린 네츠|upset",
+    "home": "포틀랜드 트레일블레이저스",
+    "away": "브루클린 네츠",
+    "tag": "🏀🔥",
+    "league": "NBA",
+    "when": "12-30 (수) 12:00",
+    "pick": "브루클린 네츠 승",
+    "odd": 3.87,
+    "model": 0.4928902599165579,
+    "market": 0.24821929635225548,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "새크라멘토 킹스|필라델피아 76ers|upset",
+    "home": "새크라멘토 킹스",
+    "away": "필라델피아 76ers",
+    "tag": "🏀🔥",
+    "league": "NBA",
+    "when": "12-30 (수) 12:00",
+    "pick": "새크라멘토 킹스 승",
+    "odd": 3.86,
+    "model": 0.41168797281007197,
+    "market": 0.2489292779963911,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
  }
 ]
