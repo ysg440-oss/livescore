@@ -3,7 +3,7 @@
 // 토토(축구 승무패·농구 승5패) 투표율도 함께 읽음 → data/toto_G011.txt, data/toto_G027.txt
 // 흐름: Aside REPL로 게임 목록 화면 글자 읽기(에이전트 크레딧 안 씀) → data/betman_<회차>.csv → 사이트 갱신 → GitHub에 올림(19:00 자동 실행에 반영)
 import { execFileSync, spawnSync } from "node:child_process";
-import { writeFileSync, appendFileSync, existsSync } from "node:fs";
+import { writeFileSync, appendFileSync, existsSync, readFileSync } from "node:fs";
 import { parseBetman } from "./betman_parse.mjs";
 import { parseToto } from "./toto.mjs";
 
@@ -33,7 +33,7 @@ try {
       const ot = repl(code(`https://www.betman.co.kr/main/mainPage/gamebuy/gameSlip.do?frameType=typeA&gmId=${g}&gmTs=${YY}${String(tr).padStart(4, "0")}`, true));
       const body = ot.split("@@ROWS@@")[1] || "";
       const n = parseToto("ROUND " + tr + "\n" + body).games.length;
-      if (n >= 5) { writeFileSync(`data/toto_${g}.txt`, "ROUND " + tr + "\n" + body.trim() + "\n"); log(`${g} 토토 ${tr}회차 ${n}경기 저장`); } else log(`${g} 토토 ${tr}회차 읽기 실패`);
+      if (n >= 5) { const cur = `data/toto_${g}.txt`; if (existsSync(cur)) { const old = readFileSync(cur, "utf8"); if (!old.startsWith("ROUND " + tr + "\n")) writeFileSync(`data/toto_${g}_prev.txt`, old); } writeFileSync(`data/toto_${g}.txt`, "ROUND " + tr + "\n" + body.trim() + "\n"); log(`${g} 토토 ${tr}회차 ${n}경기 저장`); } else log(`${g} 토토 ${tr}회차 읽기 실패`);
     } catch (e) { log(`${g} 토토 실패: ` + String(e.message || e).slice(0, 200)); }
   }
   // 2) 그 회차 게임 목록
@@ -49,7 +49,7 @@ log(`${round}회차 ${rows.length}개 항목 저장`);
 // GitHub 반영 + 사이트 갱신: 읽어 온 파일만 커밋 → 생성 파일은 버리고 최신 받기 → 최신 데이터로 다시 만들어 올림
 const run = (cmd, args) => { try { execFileSync(cmd, args, { stdio: "inherit" }); return true; } catch { log(`${cmd} ${args[0]} 실패`); return false; } };
 if (!process.env.NOGIT) {
-  const mine = [`data/betman_${round}.csv`, "data/toto_G011.txt", "data/toto_G027.txt"].filter(f => existsSync(f));
+  const mine = [`data/betman_${round}.csv`, "data/toto_G011.txt", "data/toto_G027.txt", "data/toto_G011_prev.txt", "data/toto_G027_prev.txt"].filter(f => existsSync(f));
   run("git", ["add", ...mine]);
   run("git", ["commit", "-qm", `베트맨 ${round}회차 배당`]);
   run("git", ["checkout", "--", "data", "index.html", "nba.html", "betman.html"]); // 자동 생성 파일 (GitHub 쪽이 최신)
