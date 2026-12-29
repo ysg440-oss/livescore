@@ -975,8 +975,8 @@
     "model": 0.6106720861874976,
     "market": 0.6744055196191495,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "3:2"
    },
    {
     "file": "data/mid_picks_history.json",
@@ -991,10 +991,10 @@
     "model": 0.5275933557384717,
     "market": 0.5023621771895163,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "3:4"
    }
   ],
-  "win": null
+  "win": false
  }
 ]
