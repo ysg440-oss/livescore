@@ -931,8 +931,8 @@
     "model": 0.44244336172267595,
     "market": 0.4035887776345791,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "1:2"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -949,6 +949,50 @@
     "bodd": null,
     "win": true,
     "score": "110:107"
+   }
+  ],
+  "win": false
+ },
+ {
+  "slate": "2026-12-29",
+  "ses": "pm",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 저녁",
+  "odd": 2.6,
+  "prob": 0.330893197585602,
+  "ev": -0.13990931151574482,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "미들즈브러|볼턴|pick",
+    "home": "미들즈브러",
+    "away": "볼턴",
+    "tag": "⚽",
+    "league": "챔피언십 (EPL 2부)",
+    "when": "12-30 (수) 04:45",
+    "pick": "미들즈브러 승",
+    "odd": 1.39,
+    "model": 0.6106720861874976,
+    "market": 0.6744055196191495,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/mid_picks_history.json",
+    "key": "버밍엄|카디프|",
+    "home": "버밍엄",
+    "away": "카디프",
+    "tag": "💰",
+    "league": "챔피언십 (EPL 2부)",
+    "when": "12-30 (수) 05:00",
+    "pick": "버밍엄 승",
+    "odd": 1.87,
+    "model": 0.5275933557384717,
+    "market": 0.5023621771895163,
+    "bodd": null,
+    "win": null,
+    "score": null
    }
   ],
   "win": null
