@@ -908,5 +908,49 @@
    }
   ],
   "win": false
+ },
+ {
+  "slate": "2026-12-29",
+  "ses": "am",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 아침",
+  "odd": 3.03,
+  "prob": 0.3160026235476996,
+  "ev": -0.04214567079708165,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "멜버른 빅토리|웰링턴|pick",
+    "home": "멜버른 빅토리",
+    "away": "웰링턴",
+    "tag": "⚽",
+    "league": "A리그 (호주)",
+    "when": "12-29 (화) 17:45",
+    "pick": "멜버른 빅토리 승",
+    "odd": 2.35,
+    "model": 0.44244336172267595,
+    "market": 0.4035887776345791,
+    "bodd": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "피닉스 선즈|골든스테이트 워리어스|",
+    "home": "피닉스 선즈",
+    "away": "골든스테이트 워리어스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "12-29 (화) 11:00",
+    "pick": "피닉스 선즈 승",
+    "odd": 1.289855072463768,
+    "model": 0.7489648515390739,
+    "market": 0.745080628992066,
+    "bodd": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
  }
 ]
