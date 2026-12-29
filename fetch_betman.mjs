@@ -3,7 +3,7 @@
 // 토토(축구 승무패·농구 승5패) 투표율도 함께 읽음 → data/toto_G011.txt, data/toto_G027.txt
 // 흐름: Aside REPL로 게임 목록 화면 글자 읽기(에이전트 크레딧 안 씀) → data/betman_<회차>.csv → 사이트 갱신 → GitHub에 올림(19:00 자동 실행에 반영)
 import { execFileSync, spawnSync } from "node:child_process";
-import { writeFileSync, appendFileSync } from "node:fs";
+import { writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { parseBetman } from "./betman_parse.mjs";
 import { parseToto } from "./toto.mjs";
 
@@ -46,11 +46,15 @@ if (rows.length < 5) { log(`결과를 못 읽음 (${round}회차, ${rows.length}
 writeFileSync(`data/betman_${round}.csv`, ["no,sport,league,date,time,home,away,type,line,odd1,odd2,odd3,name1,name2,name3", ...rows.map(r => r.join(","))].join("\n") + "\n");
 log(`${round}회차 ${rows.length}개 항목 저장`);
 
-// 사이트 갱신 + GitHub 반영
+// GitHub 반영 + 사이트 갱신: 읽어 온 파일만 커밋 → 생성 파일은 버리고 최신 받기 → 최신 데이터로 다시 만들어 올림
 const run = (cmd, args) => { try { execFileSync(cmd, args, { stdio: "inherit" }); return true; } catch { log(`${cmd} ${args[0]} 실패`); return false; } };
-for (const s of ["build.mjs", "nba.mjs", "betman.mjs", "publish.mjs"]) run(process.execPath, [s]);
 if (!process.env.NOGIT) {
-  run("git", ["add", "-A"]);
+  const mine = [`data/betman_${round}.csv`, "data/toto_G011.txt", "data/toto_G027.txt"].filter(f => existsSync(f));
+  run("git", ["add", ...mine]);
   run("git", ["commit", "-qm", `베트맨 ${round}회차 배당`]);
-  if (run("git", ["pull", "-q", "--rebase"])) run("git", ["push", "-q"]);
+  run("git", ["checkout", "--", "data", "index.html", "nba.html", "betman.html"]); // 자동 생성 파일 (GitHub 쪽이 최신)
+  if (run("git", ["pull", "-q", "--rebase", "--autostash"])) run("git", ["push", "-q"]);
+  else run("git", ["rebase", "--abort"]); // 꼬인 상태로 두지 않음
 }
+for (const s of ["build.mjs", "nba.mjs", "betman.mjs", "publish.mjs"]) run(process.execPath, [s]);
+if (!process.env.NOGIT) run("git", ["checkout", "--", "data", "index.html", "nba.html", "betman.html"]);

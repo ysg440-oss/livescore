@@ -36,8 +36,9 @@ export function totoHtml() {
   const S = load("G011"), N = load("G027");
   if (!S && !N) return "";
   const A = existsSync("data/analysis.json") ? JSON.parse(readFileSync("data/analysis.json", "utf8")) : {};
-  const soc = Object.values(A).flatMap(L => L.upcoming || []).filter(m => m.p);
-  const NB = existsSync("data/nba_analysis.json") ? JSON.parse(readFileSync("data/nba_analysis.json", "utf8")).upcoming || [] : [];
+  const soc = Object.values(A).flatMap(L => [...(L.upcoming || []).filter(m => m.p), ...(L.results || []).filter(r => r.pred?.p).slice(0, 60).map(r => ({ home: r.home, away: r.away, p: r.pred.p, fin: `${r.hg}:${r.ag}` }))]); // 경기 시작 후에도 예측 유지
+  const NJ = existsSync("data/nba_analysis.json") ? JSON.parse(readFileSync("data/nba_analysis.json", "utf8")) : {};
+  const NB = [...(NJ.upcoming || []), ...(NJ.results || []).filter(r => r.pred?.margin != null).sort((a, b) => b.ts - a.ts).slice(0, 40).map(r => ({ home: r.home, away: r.away, margin: r.pred.margin, fin: `${r.hs}:${r.as}` }))];
   const find = (L, g) => L.find(m => abbrOk(g.home, m.home) && abbrOk(g.away, m.away));
   const pct = x => Math.round(x * 100) + "%";
 
@@ -51,8 +52,8 @@ export function totoHtml() {
     const cards = T.games.map(g => {
       const m = find(kind === "s" ? soc : NB, g);
       let p = null, full = "";
-      if (m && kind === "s") { p = m.p; full = `${m.home} vs ${m.away}`; }
-      if (m && kind === "n") { const mg = m.margin, w = 1 - Phi((5.5 - mg) / 12.5), l = Phi((-5.5 - mg) / 12.5); p = [w, 1 - w - l, l]; full = `${m.home} vs ${m.away}`; }
+      if (m && kind === "s") { p = m.p; full = `${m.home} vs ${m.away}` + (m.fin ? ` · 결과 ${m.fin}` : ""); }
+      if (m && kind === "n") { const mg = m.margin, w = 1 - Phi((5.5 - mg) / 12.5), l = Phi((-5.5 - mg) / 12.5); p = [w, 1 - w - l, l]; full = `${m.home} vs ${m.away}` + (m.fin ? ` · 결과 ${m.fin}` : ""); }
       const base = p || g.vote;
       const ord = [0, 1, 2].sort((a, b) => base[b] - base[a]);
       const dr = drawSet.has(g.no);
@@ -60,11 +61,14 @@ export function totoHtml() {
       const pick = dr ? (ord[0] === 1 ? [1, ord[1]] : [ord[0], 1]) : two ? [ord[0], ord[1]] : [ord[0]];
       if (two) dbl++;
       ticket.push(`${g.no}:${pick.map(i => names[i]).join("")}`);
+      // 결과: 축구 승/무/패, 승5패는 5점 차 이내 = 5
+      let res = null;
+      if (m?.fin && !m.fin.includes("null")) { const [h, a] = m.fin.split(":").map(Number), df = h - a; res = kind === "s" ? (df > 0 ? 0 : df === 0 ? 1 : 2) : (df > 5 ? 0 : df < -5 ? 2 : 1); }
       const cells = names.map((n, i) => {
         const d = p ? p[i] - g.vote[i] : null, val = d != null && d >= 0.08 && p[i] >= 0.25;
-        return `<div class="c${pick.includes(i) ? " sel" : ""}${val ? " hot" : ""}" style="cursor:default"><div class="nm">${n}</div><div style="font-size:12px;color:#6b7280">투표 <b style="color:#111827">${pct(g.vote[i])}</b></div>${p ? `<div style="font-size:12px">모델 <b>${pct(p[i])}</b> <span class="${d > 0 ? "pos" : "neg"}">${d > 0 ? "+" : ""}${Math.round(d * 100)}</span></div>` : ""}${val ? `<div style="font-size:10.5px;color:#059669;font-weight:700">💎 가치</div>` : ""}</div>`;
+        return `<div class="c${pick.includes(i) ? " sel" : ""}${val ? " hot" : ""}" style="cursor:default"><div class="nm">${n}${res === i ? ' <span style="background:#111827;color:#fff;border-radius:5px;padding:0 5px;font-size:10.5px">결과</span>' : ""}</div><div style="font-size:12px;color:#6b7280">투표 <b style="color:#111827">${pct(g.vote[i])}</b></div>${p ? `<div style="font-size:12px">모델 <b>${pct(p[i])}</b> <span class="${d > 0 ? "pos" : "neg"}">${d > 0 ? "+" : ""}${Math.round(d * 100)}</span></div>` : ""}${val ? `<div style="font-size:10.5px;color:#059669;font-weight:700">💎 가치</div>` : ""}</div>`;
       }).join("");
-      return `<div class="g"><div class="gh"><b style="color:#b91c1c">${g.no}경기</b> · ${g.date.slice(5).replace("-", "/")}(${g.dow}) ${g.time}</div><div class="vs">${g.home} <i>vs</i> ${g.away}</div><div class="md${p ? "" : " no"}">${p ? full + (dr ? " · 🤝 무 포함 추천" : two ? " · ⚖ 복수 추천" : "") : "우리 모델 없음 · 투표율만 표시"}</div><div class="cs">${cells}</div></div>`;
+      return `<div class="g"><div class="gh"><b style="color:#b91c1c">${g.no}경기</b>${res == null ? "" : pick.includes(res) ? ' <b style="color:#059669">✅ 적중</b>' : ' <b style="color:#dc2626">❌ 실패</b>'} · ${g.date.slice(5).replace("-", "/")}(${g.dow}) ${g.time}</div><div class="vs">${g.home} <i>vs</i> ${g.away}</div><div class="md${p ? "" : " no"}">${p ? full + (dr ? " · 🤝 무 포함 추천" : two ? " · ⚖ 복수 추천" : "") : "우리 모델 없음 · 투표율만 표시"}</div><div class="cs">${cells}</div></div>`;
     }).join("");
     const cnt = 2 ** dbl;
     return `<h2 style="font-size:17px;margin:18px 0 6px">${kind === "s" ? "⚽ 축구토토 승무패" : "🏀 농구토토 승5패"} ${T.round}회차</h2>

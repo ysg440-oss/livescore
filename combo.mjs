@@ -4,7 +4,7 @@
 // 기록: data/combo_history.json (한 번 저장하면 바꾸지 않고 결과만 채움)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { SES } from "./session.mjs";
-import { betmanPick } from "./betman.mjs";
+import { betmanPick, betmanNo } from "./betman.mjs";
 
 const RULES = [
   // 재료(use): 12/22 두 시즌 과거 검증 결과 — 5배·10배 이하는 ⭐일반+💰, 10배 이상은 ⭐일반+🔥역배가 가장 꾸준했음
@@ -57,13 +57,14 @@ if (PICK_OK && !hist.some(h => h.slate === curSlate && (!h.ses || h.ses === SES)
     const best = all.filter(c => c.odd >= r.min && c.odd <= r.max && c.pick.every(l => r.use(l.tag))).sort((a, b) => b.prob - a.prob || a.pick.length - b.pick.length)[0];
     if (!best) continue; // 그 배당 구간을 만들 경기가 없으면 그 조합은 추천 안 함
     hist.push({ slate: curSlate, ses: SES, kind: r.kind, label: r.label + (SES === "am" ? " · 아침" : " · 저녁"), odd: +best.odd.toFixed(2), prob: best.prob, ev: best.prob * best.odd - 1,
-      legs: best.pick.map(({ file, key, home, away, tag, league, when, pick, odd, model, market }) => ({ file, key, home, away, tag, league, when, pick, odd, model, market, bodd: betmanPick(home, away, pick), win: null, score: null })), win: null });
+      legs: best.pick.map(({ file, key, home, away, tag, league, when, pick, odd, model, market }) => ({ file, key, home, away, tag, league, when, pick, odd, model, market, bodd: betmanPick(home, away, pick), bno: betmanNo(home, away), win: null, score: null })), win: null });
   }
 }
 // 결과 채우기: 각 다리의 원래 추천 기록에서 결과를 가져옴
 for (const c of hist) {
   if (c.legs.every(l => l.win !== null)) continue; // 실패가 정해져도 나머지 경기 점수는 계속 채움
   for (const l of c.legs) {
+    if (l.bno === undefined) l.bno = betmanNo(l.home, l.away); // 베트맨 번호(표시용)
     if (l.win !== null) continue;
     const src = legsOf(c.slate).find(x => x.file === l.file && x.key === l.key) ?? J(l.file).map(h => ({ key: `${h.home}|${h.away}|${h.kind ?? ""}`, slate: h.slate, win: h.win, score: h.hs != null ? `${h.hs}:${h.as}` : h.hg != null ? `${h.hg}:${h.ag}` : null })).find(x => x.key === l.key && x.slate === c.slate);
     if (src && src.win !== null && src.win !== undefined) { l.win = src.win; l.score = src.score; }
