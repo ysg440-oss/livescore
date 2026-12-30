@@ -243,14 +243,16 @@ h1{font-size:19px;margin:6px 2px 10px}
         echo '<div class="rrbox"><div class="big2" style="color:var(--' . ($rate === null ? 'mut' : ($rate >= 100 ? 'good' : 'bad')) . ')">' . ($rate === null ? '-' : round($rate, 1) . '%') . '<small>환수율</small></div>' .
             '<div class="kv"><span>구매</span><b>' . $n . '회</b><span>적중</span><b>' . $w . '회' . ($n ? ' (' . round($w / $n * 100) . '%)' : '') . '</b><span>투자</span><b>' . $won($in) . '</b><span>환수</span><b>' . $won($out) . '</b>' .
             '<span>순손익</span><b style="color:var(--' . ($net >= 0 ? 'good' : 'bad') . ')">' . ($net > 0 ? '+' : '') . $won($net) . '</b>' . ($wait ? '<span>대기</span><b>' . $wait . '개</b>' : '') . '</div></div>';
-        $curSlate = (new DateTime('now', new DateTimeZone('Asia/Seoul')))->modify('-9 hours')->format('Y-m-d'); // 회차 = 09:00~다음날 08:59
-        $shown = $showAll ? $list : array_values(array_filter($list, fn($c) => $c['slate'] === $curSlate)); // 하루 지나면 숨김 (지난 조합 보기에서 확인)
+        $nowK = new DateTime('now', new DateTimeZone('Asia/Seoul'));
+        $curSlate = $nowK->format('Y-m-d'); $prevSlate = (clone $nowK)->modify('-1 day')->format('Y-m-d');
+        $keep = fn($c) => $c['slate'] === $curSlate || ($c['slate'] === $prevSlate && (int)$nowK->format('G') < 9 && ($c['ses'] ?? '') === 'pm'); // 오늘 조합 + 아침 9시 전엔 어젯밤 조합
+        $shown = $showAll ? $list : array_values(array_filter($list, $keep)); // 하루 지나면 숨김 (지난 조합 보기에서 확인)
         usort($shown, fn($a, $b) => strcmp($b['slate'], $a['slate']) ?: strcmp($b['ses'] ?? '', $a['ses'] ?? '')); // 같은 날은 저녁 → 아침 순
         foreach ($shown as $c) { echo '<div class="cday">' . $e(substr($c['slate'], 5)) . ' 구매분' . (isset($c['ses']) ? ($c['ses'] === 'am' ? ' · ☀️ 아침' : ' · 🌙 저녁') : '') . '</div>'; $comboCard($c); }
         if (!$shown) echo '<div class="pk">' . ($list ? '오늘은 아직 조합이 없습니다.' : '아직 조합이 없습니다.') . '</div>';
         echo '</div>';
     }
-    $more = count(array_filter(array_keys($combos), fn($d) => $d !== $curSlate));
+    $more = count(array_filter(array_keys($combos), fn($d) => $d !== ($curSlate ?? '')));
     echo $showAll ? '<a class="morebtn" href="?p=combo">← 오늘 것만 보기</a>' : ($more ? '<a class="morebtn" href="?p=combo&all=1">📅 지난 조합 보기 (' . $more . '일 더)</a>' : '<a class="morebtn sub" href="?p=combo&all=1">📅 지난 조합 보기</a>');
     echo '<div style="text-align:center;padding:16px"><a href="?logout" style="color:#9aa1ab;font-size:12px">🔒 로그아웃</a></div></main></body></html>';
     exit;
