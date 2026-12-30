@@ -538,9 +538,9 @@
    0.85,
    1.51
   ],
-  "hg": null,
-  "ag": null,
-  "win": null
+  "hg": 1,
+  "ag": 2,
+  "win": true
  },
  {
   "kind": "pick",
@@ -562,8 +562,8 @@
    1.79,
    1.14
   ],
-  "hg": null,
-  "ag": null,
-  "win": null
+  "hg": 2,
+  "ag": 0,
+  "win": true
  }
 ]
