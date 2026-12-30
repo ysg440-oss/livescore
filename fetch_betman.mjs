@@ -24,7 +24,7 @@ try {
   // 1) 지금 판매 중인 회차 번호
   const U1 = "https://www.betman.co.kr/main/mainPage/gamebuy/gameSlip.do?frameType=typeA&gmId=G011";
   let o1 = repl(code(U1, false));
-  if (/no normal browser window|not running|ECONNREFUSED|could not connect/i.test(o1)) { // Aside 창이 닫혀 있으면 직접 열고 다시 시도
+  if (!/@@SEL@@ 프로토 승부식 \d+회차/.test(o1)) { // 못 읽으면(창이 닫혀 있는 등) Aside 창을 열고 다시 시도 // Aside 창이 닫혀 있으면 직접 열고 다시 시도
     log("Aside 창이 없어서 새로 엶");
     spawn("C:\\Program Files\\Aside\\Application\\Aside.exe", ["--profile-directory=Profile 0"], { detached: true, stdio: "ignore" }).unref();
     await new Promise(r => setTimeout(r, 25000));
