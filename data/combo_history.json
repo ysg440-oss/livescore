@@ -1019,8 +1019,8 @@
     "model": 0.8326951048066621,
     "market": 0.7574458483754513,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "120:118"
    },
    {
     "file": "data/mid_picks_history.json",
@@ -1063,8 +1063,8 @@
     "model": 0.8326951048066621,
     "market": 0.7574458483754513,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "120:118"
    },
    {
     "file": "data/mid_picks_history.json",
@@ -1079,8 +1079,8 @@
     "model": 0.5730723710394168,
     "market": 0.5065870367117512,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "102:79"
    },
    {
     "file": "data/mid_picks_history.json",
