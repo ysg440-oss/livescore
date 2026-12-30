@@ -1035,11 +1035,11 @@
     "model": 0.5141755632918751,
     "market": 0.4572564612326044,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "115:99"
    }
   ],
-  "win": null
+  "win": true
  },
  {
   "slate": "2026-12-30",
@@ -1095,11 +1095,11 @@
     "model": 0.5141755632918751,
     "market": 0.4572564612326044,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "115:99"
    }
   ],
-  "win": null
+  "win": true
  },
  {
   "slate": "2026-12-30",
@@ -1123,8 +1123,8 @@
     "model": 0.4928902599165579,
     "market": 0.24821929635225548,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "132:118"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -1139,10 +1139,10 @@
     "model": 0.41168797281007197,
     "market": 0.2489292779963911,
     "bodd": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "85:128"
    }
   ],
-  "win": null
+  "win": false
  }
 ]

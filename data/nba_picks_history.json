@@ -516,9 +516,9 @@
   "market": 0.8267064599980745,
   "odd": 1.1612903225806452,
   "pred": "117-102",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 116,
+  "as": 104,
+  "win": true
  },
  {
   "slate": "2026-12-30",
@@ -553,9 +553,9 @@
   "market": 0.24821929635225548,
   "odd": 3.87,
   "pred": "108-108",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 132,
+  "as": 118,
+  "win": false
  },
  {
   "kind": "upset",
@@ -572,8 +572,8 @@
   "market": 0.2489292779963911,
   "odd": 3.86,
   "pred": "108-111",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 85,
+  "as": 128,
+  "win": false
  }
 ]
