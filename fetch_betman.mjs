@@ -2,7 +2,7 @@
 // 사용자 요청(12/25): 매일 오후 5시에 베트맨 배당 불러오기 → 작업 스케줄러 "livescore 베트맨 17시"
 // 토토(축구 승무패·농구 승5패) 투표율도 함께 읽음 → data/toto_G011.txt, data/toto_G027.txt
 // 흐름: Aside REPL로 게임 목록 화면 글자 읽기(에이전트 크레딧 안 씀) → data/betman_<회차>.csv → 사이트 갱신 → GitHub에 올림(19:00 자동 실행에 반영)
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawnSync, spawn } from "node:child_process";
 import { writeFileSync, appendFileSync, existsSync, readFileSync } from "node:fs";
 import { parseBetman } from "./betman_parse.mjs";
 import { parseToto } from "./toto.mjs";
@@ -22,7 +22,14 @@ const repl = js => { const r = spawnSync("aside", ["repl", "--agent", "claude-co
 let round, out;
 try {
   // 1) 지금 판매 중인 회차 번호
-  const o1 = repl(code("https://www.betman.co.kr/main/mainPage/gamebuy/gameSlip.do?frameType=typeA&gmId=G011", false)); // 이 화면 위쪽에 판매 중 회차(승부식·승무패·승5패) 링크가 다 있음
+  const U1 = "https://www.betman.co.kr/main/mainPage/gamebuy/gameSlip.do?frameType=typeA&gmId=G011";
+  let o1 = repl(code(U1, false));
+  if (/no normal browser window|not running|ECONNREFUSED|could not connect/i.test(o1)) { // Aside 창이 닫혀 있으면 직접 열고 다시 시도
+    log("Aside 창이 없어서 새로 엶");
+    spawn("C:\\Program Files\\Aside\\Application\\Aside.exe", ["--profile-directory=Profile 0"], { detached: true, stdio: "ignore" }).unref();
+    await new Promise(r => setTimeout(r, 25000));
+    o1 = repl(code(U1, false));
+  } // 이 화면 위쪽에 판매 중 회차(승부식·승무패·승5패) 링크가 다 있음
   round = (o1.match(/@@SEL@@ 프로토 승부식 (\d+)회차/) || [])[1];
   if (!round) { writeFileSync("data/betman_fetch_last.txt", o1); throw new Error("회차 번호를 못 찾음"); }
   // 토토(축구 승무패 G011 · 농구 승5패 G027): 실패해도 승부식은 계속
