@@ -701,5 +701,25 @@
   "hs": null,
   "as": null,
   "win": null
+ },
+ {
+  "slate": "2027-01-01",
+  "ses": "am",
+  "id": "401910234",
+  "kdate": "2027-01-01 (금)",
+  "ktime": "11:00",
+  "home": "피닉스 선즈",
+  "away": "뉴욕 닉스",
+  "side": "피닉스 선즈",
+  "sideHome": true,
+  "model": 0.5544909759797279,
+  "market": 0.5427435387673957,
+  "odd": 1.7692307692307692,
+  "pred": "103-102",
+  "hs": null,
+  "as": null,
+  "win": null,
+  "late": true,
+  "note": "나중에 추가 (08:4x)"
  }
 ]
