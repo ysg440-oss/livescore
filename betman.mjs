@@ -14,7 +14,7 @@ const num = x => x === "" || x == null ? null : +x;
 // 회차 파일 읽기: 새 형식(odd1~3, name1~3)과 예전 형식(odd_win/draw/lose) 모두
 function load() {
   if (!existsSync("data")) return null;
-  const f = readdirSync("data").filter(f => /^betman_\d+\.csv$/.test(f)).sort((a, b) => +b.match(/\d+/)[0] - +a.match(/\d+/)[0])[0];
+  const f = readdirSync("data").filter(f => /^betman_\d+\.csv$/.test(f)).map(f => [f, (readFileSync("data/" + f, "utf8").match(/\d{4}-\d\d-\d\d/g) || [""]).sort().pop()]).sort((a, b) => b[1].localeCompare(a[1]) || +b[0].match(/\d+/)[0] - +a[0].match(/\d+/)[0])[0]?.[0]; // 회차 번호는 해마다 1부터 → 경기 날짜가 가장 늦은 파일
   if (!f) return null;
   const t = readFileSync("data/" + f, "utf8").replace(/^\uFEFF/, "").trim().split(/\r?\n/), h = t[0].split(",");
   const rows = t.slice(1).map(l => { const v = l.split(","), r = {}; h.forEach((k, i) => (r[k] = (v[i] ?? "").trim())); r.line = (r.line || "").replace(/^[^\d+-]*/, ""); return r; }).map(r => {
