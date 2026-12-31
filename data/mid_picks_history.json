@@ -232,5 +232,24 @@
   "hs": 115,
   "as": 99,
   "win": true
+ },
+ {
+  "slate": "2027-01-01",
+  "ses": "am",
+  "src": "soccer",
+  "league": "AUS",
+  "lname": "A리그 (호주)",
+  "ts": 1798776000000,
+  "when": "01-01 (금) 13:00",
+  "home": "오클랜드 FC",
+  "away": "애들레이드",
+  "side": "오클랜드 FC",
+  "model": 0.5010961179993337,
+  "market": 0.4315569487983281,
+  "odd": 2.2,
+  "pred": "1-1",
+  "hs": null,
+  "as": null,
+  "win": null
  }
 ]

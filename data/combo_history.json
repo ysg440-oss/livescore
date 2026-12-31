@@ -1144,5 +1144,114 @@
    }
   ],
   "win": false
+ },
+ {
+  "slate": "2027-01-01",
+  "ses": "am",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 아침",
+  "odd": 2.62,
+  "prob": 0.39050735658251773,
+  "ev": 0.023069654802443385,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "오클랜드 FC|애들레이드|pick",
+    "home": "오클랜드 FC",
+    "away": "애들레이드",
+    "tag": "⚽",
+    "league": "A리그 (호주)",
+    "when": "01-01 (금) 13:00",
+    "pick": "오클랜드 FC 승",
+    "odd": 2.2,
+    "model": 0.5010961179993337,
+    "market": 0.4315569487983281,
+    "bodd": null,
+    "bno": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "뉴올리언스 펠리컨스|LA 레이커스|",
+    "home": "뉴올리언스 펠리컨스",
+    "away": "LA 레이커스",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "01-01 (금) 10:00",
+    "pick": "LA 레이커스 승",
+    "odd": 1.1908396946564885,
+    "model": 0.8678022134294718,
+    "market": 0.8070214503080235,
+    "bodd": null,
+    "bno": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
+ },
+ {
+  "slate": "2027-01-01",
+  "ses": "am",
+  "kind": "mid",
+  "label": "⚡ 5~10배 · 아침",
+  "odd": 6.42,
+  "prob": 0.12683160568322535,
+  "ev": -0.1854484031928858,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "오클랜드 FC|애들레이드|pick",
+    "home": "오클랜드 FC",
+    "away": "애들레이드",
+    "tag": "⚽",
+    "league": "A리그 (호주)",
+    "when": "01-01 (금) 13:00",
+    "pick": "오클랜드 FC 승",
+    "odd": 2.2,
+    "model": 0.5010961179993337,
+    "market": 0.4315569487983281,
+    "bodd": null,
+    "bno": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "웨스턴 시드니|맥아더|pick",
+    "home": "웨스턴 시드니",
+    "away": "맥아더",
+    "tag": "⚽",
+    "league": "A리그 (호주)",
+    "when": "01-01 (금) 17:00",
+    "pick": "웨스턴 시드니 승",
+    "odd": 1.65,
+    "model": 0.4117720842366998,
+    "market": 0.5741626794258373,
+    "bodd": null,
+    "bno": null,
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/nba_picks_history.json",
+    "key": "오클라호마시티 썬더|마이애미 히트|",
+    "home": "오클라호마시티 썬더",
+    "away": "마이애미 히트",
+    "tag": "🏀",
+    "league": "NBA",
+    "when": "01-01 (금) 10:00",
+    "pick": "오클라호마시티 썬더 승",
+    "odd": 1.7692307692307692,
+    "model": 0.5606976093080704,
+    "market": 0.5427435387673957,
+    "bodd": null,
+    "bno": null,
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
  }
 ]
