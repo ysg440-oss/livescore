@@ -586,8 +586,8 @@
    1.06,
    1.55
   ],
-  "hg": null,
-  "ag": null,
-  "win": null
+  "hg": 2,
+  "ag": 5,
+  "win": true
  }
 ]
