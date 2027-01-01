@@ -1168,8 +1168,8 @@
     "market": 0.4315569487983281,
     "bodd": null,
     "bno": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "1:2"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -1189,7 +1189,7 @@
     "score": "111:116"
    }
   ],
-  "win": null
+  "win": false
  },
  {
   "slate": "2027-01-01",
@@ -1214,8 +1214,8 @@
     "market": 0.4315569487983281,
     "bodd": null,
     "bno": null,
-    "win": null,
-    "score": null
+    "win": false,
+    "score": "1:2"
    },
    {
     "file": "data/soccer_picks_history.json",
@@ -1231,8 +1231,8 @@
     "market": 0.5741626794258373,
     "bodd": null,
     "bno": null,
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "3:1"
    },
    {
     "file": "data/nba_picks_history.json",
@@ -1248,6 +1248,52 @@
     "market": 0.5427435387673957,
     "bodd": null,
     "bno": null,
+    "win": true,
+    "score": "114:109"
+   }
+  ],
+  "win": false
+ },
+ {
+  "slate": "2027-01-01",
+  "ses": "pm",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 저녁",
+  "odd": 2.5,
+  "prob": 0.34031668775897705,
+  "ev": -0.148323457214384,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "미들즈브러|프레스턴|pick",
+    "home": "미들즈브러",
+    "away": "프레스턴",
+    "tag": "⚽",
+    "league": "챔피언십 (EPL 2부)",
+    "when": "01-02 (토) 00:00",
+    "pick": "미들즈브러 승",
+    "odd": 1.29,
+    "model": 0.6441455974855664,
+    "market": 0.7294293854854398,
+    "bodd": 1.24,
+    "bno": "802",
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/mid_picks_history.json",
+    "key": "사우샘프턴|카디프|",
+    "home": "사우샘프턴",
+    "away": "카디프",
+    "tag": "💰",
+    "league": "챔피언십 (EPL 2부)",
+    "when": "01-02 (토) 00:00",
+    "pick": "사우샘프턴 승",
+    "odd": 1.94,
+    "model": 0.5087559941875358,
+    "market": 0.4822832777213952,
+    "bodd": 1.86,
+    "bno": "812",
     "win": null,
     "score": null
    }
