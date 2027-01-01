@@ -267,8 +267,8 @@
   "market": 0.4822832777213952,
   "odd": 1.94,
   "pred": "2-1",
-  "hs": null,
-  "as": null,
-  "win": null
+  "hs": 2,
+  "as": 1,
+  "win": true
  }
 ]

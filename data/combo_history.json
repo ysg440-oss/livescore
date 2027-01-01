@@ -1277,8 +1277,8 @@
     "market": 0.7294293854854398,
     "bodd": 1.24,
     "bno": "802",
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "7:1"
    },
    {
     "file": "data/mid_picks_history.json",
@@ -1294,10 +1294,10 @@
     "market": 0.4822832777213952,
     "bodd": 1.86,
     "bno": "812",
-    "win": null,
-    "score": null
+    "win": true,
+    "score": "2:1"
    }
   ],
-  "win": null
+  "win": true
  }
 ]
