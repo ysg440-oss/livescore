@@ -243,6 +243,14 @@ h1{font-size:19px;margin:6px 2px 10px}
         echo '<div class="rrbox"><div class="big2" style="color:var(--' . ($rate === null ? 'mut' : ($rate >= 100 ? 'good' : 'bad')) . ')">' . ($rate === null ? '-' : round($rate, 1) . '%') . '<small>환수율</small></div>' .
             '<div class="kv"><span>구매</span><b>' . $n . '회</b><span>적중</span><b>' . $w . '회' . ($n ? ' (' . round($w / $n * 100) . '%)' : '') . '</b><span>투자</span><b>' . $won($in) . '</b><span>환수</span><b>' . $won($out) . '</b>' .
             '<span>순손익</span><b style="color:var(--' . ($net >= 0 ? 'good' : 'bad') . ')">' . ($net > 0 ? '+' : '') . $won($net) . '</b>' . ($wait ? '<span>대기</span><b>' . $wait . '개</b>' : '') . '</div></div>';
+        $sp = [];
+        foreach (['am' => '☀️ 오전', 'pm' => '🌙 오후'] as $sk => $sl) { // 오전·오후 나눠 보기
+            $g = array_filter($f, fn($c) => ($c['ses'] ?? '') === $sk); $gn = count($g);
+            if (!$gn) { $sp[] = '<b>' . $sl . '</b> 기록 없음'; continue; }
+            $gw = count(array_filter($g, fn($c) => $c['win'])); $go = array_sum(array_map(fn($c) => $c['win'] ? (float)$c['odd'] * $STAKE : 0, $g)); $gr = $go / ($gn * $STAKE) * 100;
+            $sp[] = '<b>' . $sl . '</b> ' . $gn . '회 중 ' . $gw . '적중 · 환수율 <b style="color:var(--' . ($gr >= 100 ? 'good' : 'bad') . ')">' . round($gr, 1) . '%</b> (' . ($go - $gn * $STAKE >= 0 ? '+' : '') . $won($go - $gn * $STAKE) . ')';
+        }
+        echo '<div class="note" style="margin-top:6px">' . implode(' &nbsp;|&nbsp; ', $sp) . '</div>';
         $nowK = new DateTime('now', new DateTimeZone('Asia/Seoul'));
         $curSlate = $nowK->format('Y-m-d'); $prevSlate = (clone $nowK)->modify('-1 day')->format('Y-m-d');
         $keep = fn($c) => $c['slate'] === $curSlate || ($c['slate'] === $prevSlate && (int)$nowK->format('G') < 9 && ($c['ses'] ?? '') === 'pm'); // 오늘 조합 + 아침 9시 전엔 어젯밤 조합
