@@ -1299,5 +1299,51 @@
    }
   ],
   "win": true
+ },
+ {
+  "slate": "2027-01-02",
+  "ses": "am",
+  "kind": "low",
+  "label": "🎯 5배 이하 · 아침",
+  "odd": 3.08,
+  "prob": 0.26813216939961537,
+  "ev": -0.1742065446830645,
+  "legs": [
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "웰링턴|뉴캐슬 제츠|pick",
+    "home": "웰링턴",
+    "away": "뉴캐슬 제츠",
+    "tag": "⚽",
+    "league": "A리그 (호주)",
+    "when": "01-02 (토) 13:00",
+    "pick": "웰링턴 승",
+    "odd": 1.77,
+    "model": 0.4985397628776723,
+    "market": 0.5324062819079107,
+    "bodd": 1.86,
+    "bno": "865",
+    "win": null,
+    "score": null
+   },
+   {
+    "file": "data/soccer_picks_history.json",
+    "key": "시드니 FC|브리즈번 로어|pick",
+    "home": "시드니 FC",
+    "away": "브리즈번 로어",
+    "tag": "⚽",
+    "league": "A리그 (호주)",
+    "when": "01-02 (토) 17:40",
+    "pick": "시드니 FC 승",
+    "odd": 1.74,
+    "model": 0.49644670357969606,
+    "market": 0.5438877378037296,
+    "bodd": 1.71,
+    "bno": "897",
+    "win": null,
+    "score": null
+   }
+  ],
+  "win": null
  }
 ]
